@@ -22,7 +22,8 @@
 }
 *{box-sizing:border-box}
 body,h1,h2,h3,p,ul{margin:0}
-body{background:var(--bg);color:var(--text);font:500 16px/1.45 Barlow,Arial,sans-serif;min-height:100vh}
+body{background:var(--bg);color:var(--text);font:500 16px/1.45 Barlow,Arial,sans-serif;min-height:100vh;display:flex;flex-direction:column}
+main.wrap{flex:1;min-width:0}
 body::before,body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1}
 body::before{background:linear-gradient(90deg,#a7bef506 1px,transparent 1px),linear-gradient(#a7bef506 1px,transparent 1px);background-size:42px 42px}
 body::after{background:repeating-linear-gradient(#0002 0 1px,transparent 1px 4px),radial-gradient(ellipse at top,#23273130,transparent 77%)}
@@ -35,7 +36,7 @@ button{padding:0;background:none;transition:color .15s,background-color .15s,bor
 button:disabled{cursor:default;opacity:.45}
 :focus-visible{outline:2px solid var(--cyan);outline-offset:3px}
 .icon{width:1.2em;height:1.2em;fill:none;stroke:currentColor;stroke-width:1.85;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0;vertical-align:middle}
-.wrap{width:min(1180px,93%);margin:auto}
+.wrap{width:min(1180px,93%);margin-left:auto;margin-right:auto}
 .inline,.btn,.row,.between,.toolbar,.tabs,.branding,.timebox,.kicker,.heading,.icon-btn,.tab,.ops{display:flex;align-items:center;gap:10px}
 .between,.toolbar,.heading{justify-content:space-between}
 .row,.ops{flex-wrap:wrap}
@@ -374,7 +375,7 @@ footer button:hover{color:var(--yellow)}
       <div class="subtotals">
         <div><span class="label">Custo das vendas</span><strong id="costs"></strong></div>
         <div><span class="label">Receita de vendas</span><strong id="revenue"></strong></div>
-        <div><span class="label">Lucro das vendas</span><strong id="profit"></strong></div>
+        <div><span class="label">Lucro das vendas</span><strong id="profit" class="positive"></strong></div>
         <div><span class="label">Vendas</span><strong id="saleCount"></strong></div>
         <div><span class="label">Resultado líquido do dia</span><strong class="positive" id="net"></strong></div>
       </div>
@@ -487,7 +488,7 @@ const KEY = "dedsec_panel_v1";
 const dateKey = date => date.toLocaleDateString("sv-SE");
 const todayKey = () => dateKey(new Date());
 const monthKey = () => todayKey().slice(0, 7);
-const uid = () => crypto.randomUUID();
+const uid = () => globalThis.crypto?.randomUUID?.() ?? Math.random().toString(36).slice(2, 11) + Date.now().toString(36);
 const formatBRL = new Intl.NumberFormat("pt-BR", {style:"currency",currency:"BRL"});
 // v2 stored decimal reais. Use integer cents for totals and projections.
 const cents = value => Math.round(value * 100);
