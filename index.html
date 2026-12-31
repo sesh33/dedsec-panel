@@ -6,7 +6,7 @@
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#090a0d">
 <title>DEDSEC // Painel de operações</title>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%23ffd41a' d='M0 0h32v32H0z'/%3E%3Cpath d='M5 8l7-4h8l7 4v11l-5 3-1 6H11l-1-6-5-3z'/%3E%3Cpath stroke='%23ffd41a' stroke-width='3' d='M9 12l5 5m-5 0 5-5m4 0 5 5m-5 0 5-5'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Cpath fill='%23ffd41a' d='M3 13 10 5 22 1 36 4 44 13 46 25 41 33 35 34 34 43 29 45 29 38 26 39 25 46 21 46 21 39 18 39 18 45 13 42 12 34 5 32 2 24 8 23 2 21Z'/%3E%3Cpath fill='%230b0b0e' d='m8 13 6 2 4-5 3 4-4 4 4 5-4 3-4-5-5 4-2-4 5-4zm19-1 5 4 5-5 3 4-5 4 5 4-4 4-4-5-5 4-3-4 5-4zm-4 13 4 8-5-2-4 2zM1 27l13 2-15 1M38 8l-8 1 9 1'/%3E%3C/svg%3E">
 <link rel="preload" href="fonts/barlowcondensed-800.woff2" as="font" type="font/woff2" crossorigin>
 <style>
 @font-face{font-family:Barlow;src:url(fonts/barlow-500.woff2);font-weight:500;font-display:swap}
@@ -87,7 +87,7 @@ h3{font-size:20px}
 .hero:before{border-color:var(--yellow);border-width:3px 0 0 3px;width:15px;height:15px}
 .hero:after{border-color:var(--yellow)}
 .art{position:absolute;right:0;top:50%;transform:translateY(-50%);height:max(100%,276px);aspect-ratio:660/276;z-index:-2;background:url(signal.webp) center/cover;mask-image:linear-gradient(90deg,transparent,#000 28%)}
-.art img{display:block;position:absolute;width:101.818%;left:6.9697%;top:-16.3043%;mix-blend-mode:screen}
+.art svg{display:block;position:absolute;right:0;top:50%;transform:translateY(-50%);height:calc(max(100%,276px)*1.55);aspect-ratio:1;color:var(--yellow);mix-blend-mode:screen}
 .art:after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,#0002 0 1px,transparent 1px 4px)}
 .mission{width:53%;max-width:600px}
 .kicker{font-size:13px;letter-spacing:.1em;color:var(--yellow);flex-wrap:wrap}
@@ -100,12 +100,19 @@ h3{font-size:20px}
 .target{font:700 24px var(--display);color:var(--dim)}
 .bar{height:9px;background:#2a2e37;overflow:hidden;mask-image:repeating-linear-gradient(90deg,#000 0 calc(2% - 2px),transparent calc(2% - 2px) 2%)}
 .bar i{display:block;background:var(--yellow);height:100%;transition:width .25s}
+.bar.glow i{box-shadow:0 0 12px var(--yellow),0 0 26px #ffd41a55;animation:pulse 2s ease-in-out infinite}
+@keyframes pulse{0%,100%{filter:brightness(1)}50%{filter:brightness(1.35)}}
 .progress{display:grid;grid-template-columns:1fr auto;align-items:center;gap:14px}
 .progress .mono{color:var(--yellow);font-size:14px}
 .metrics{display:grid;grid-template-columns:1.12fr 1fr 1fr;gap:8px;margin-top:25px}
 .metrics>div+div{border-left:1px solid var(--line);padding-left:clamp(10px,1.7vw,26px)}
 .metrics strong{font:600 20px Barlow,sans-serif;display:block;margin-top:6px;overflow-wrap:anywhere}
 .metrics .label{display:block}
+.dream{margin-top:22px;padding:16px 18px;border:1px solid var(--line);border-radius:var(--radius);background:linear-gradient(135deg,#ffd41a0d,transparent 55%)}
+.dream .between{flex-wrap:wrap}
+.dream-value{margin:4px 0 12px}
+.dream .level{display:flex;align-items:center;gap:8px;margin-top:10px;font-size:12px;color:var(--yellow);letter-spacing:.04em}
+.dream .level .icon{width:1.05em;height:1.05em}
 .stats,.split,.cols,.stack{display:grid;gap:var(--gap)}
 .stats{grid-template-columns:repeat(4,minmax(0,1fr));margin:var(--gap) 0}
 .stat{padding:19px 21px;text-align:left;display:grid;grid-template-columns:auto 1fr auto;gap:14px;align-items:center;--tone:var(--yellow)}
@@ -200,6 +207,9 @@ footer button:hover{color:var(--yellow)}
 #toast,#warning{position:fixed;z-index:20;bottom:24px;left:50%;transform:translateX(-50%);background:#1a1c23;border:1px solid var(--yellow);padding:12px 18px;box-shadow:0 6px 32px #0009;width:max-content;max-width:90vw}
 #warning{top:8px;bottom:auto;border-color:var(--red)}
 #boot{position:fixed;inset:0;z-index:40;background:var(--bg);color:var(--yellow);display:grid;place-items:center;white-space:pre-line;font:500 14px/1.8 var(--mono);pointer-events:none;animation:boot .85s forwards}
+#confetti{position:fixed;inset:0;z-index:35;pointer-events:none;overflow:hidden}
+#confetti i{position:absolute;top:-16px;left:50%;width:9px;height:14px;border-radius:2px;animation:fall linear forwards}
+@keyframes fall{to{transform:translate(var(--dx,0),105vh) rotate(720deg);opacity:.6}}
 @keyframes boot{0%,64%{opacity:1}100%{opacity:0;visibility:hidden}}
 @media(max-width:1120px){
   .toolbar{min-height:68px}.tabs{gap:0}.tab{padding:0 9px;font-size:11px}
@@ -233,7 +243,7 @@ footer button:hover{color:var(--yellow)}
   .date{font-size:10px;gap:5px}.date .icon{font-size:11px}
   .card{padding:17px}.hero{padding:0;align-items:end;display:block}.mission{width:100%;padding:16px 17px 18px;max-width:none}
   .art{position:relative;width:100%;height:clamp(132px,37vw,185px);right:auto;top:auto;transform:none;background-size:100% 100%;aspect-ratio:auto;mask-image:linear-gradient(0deg,transparent,#000 18%);overflow:hidden}
-  .art img{height:136.9565%}.kicker{font-size:12px}.period{font-size:10px}
+  .art svg{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:100%;aspect-ratio:1;color:var(--yellow);mix-blend-mode:screen}.kicker{font-size:12px}.period{font-size:10px}
   .hero .number{font-size:42px}.target{font-size:18px}.hero-value{margin:10px 0 9px;gap:5px}
   .hero-value .btn{font-size:12px;padding:10px;min-height:36px}.metrics{margin-top:14px;gap:5px}
   .metrics strong{font-size:16px}.metrics .label{letter-spacing:.02em;font-size:10px}
@@ -257,7 +267,7 @@ footer button:hover{color:var(--yellow)}
 }
 @media(prefers-reduced-motion:reduce){
   *,*:before,*:after{animation:none!important;transition:none!important}
-  #rain,#boot,.art img{display:none}.art{background-image:url(signal-still.webp)}
+  #rain,#boot,#confetti,.art svg{display:none}.art{background-image:url(signal-still.webp)}
 }
 </style>
 </head>
@@ -284,12 +294,15 @@ footer button:hover{color:var(--yellow)}
     <symbol id="download" viewBox="0 0 24 24"><path d="M5 16v5h14v-5M12 3v12m-5-5 5 5 5-5"/></symbol>
     <symbol id="upload" viewBox="0 0 24 24"><path d="M5 16v5h14v-5M12 15V3m-5 5 5-5 5 5"/></symbol>
     <symbol id="shuffle" viewBox="0 0 24 24"><path d="M3 5h3c5 0 6 14 11 14h4m-3-3 3 3-3 3M3 19h3c2 0 3-2 4-4m4-6c1-2 2-4 4-4h3m-3-3 3 3-3 3"/></symbol>
+    <symbol id="dream" viewBox="0 0 24 24"><path d="M12 3l2.7 5.6 6.3.8-4.6 4.3 1.2 6.1L12 16.9l-5.6 2.9 1.2-6.1L3 9.4l6.3-.8z"/></symbol>
+    <symbol id="xp" viewBox="0 0 24 24"><path d="M13 2 4 14h6l-1 8 9-12h-6z"/></symbol>
   </defs>
 </svg>
 <canvas id="rain" aria-hidden="true"></canvas>
-<div id="boot" hidden aria-hidden="true">&gt; DEDSEC // OS v3.0<br>&gt; CARREGANDO MÓDULOS... [OK]</div>
+<div id="boot" hidden aria-hidden="true">&gt; DEDSEC // OS v4.0<br>&gt; CARREGANDO MÓDULOS... [OK]</div>
 <div id="toast" hidden role="status"></div>
 <div id="warning" hidden role="alert"></div>
+<div id="confetti" aria-hidden="true"></div>
 <header class="topbar">
   <div class="wrap toolbar">
     <div class="branding">
@@ -317,7 +330,7 @@ footer button:hover{color:var(--yellow)}
   </div>
   <section class="panel" id="tab-overview" aria-label="Visão geral">
     <div class="card hero">
-      <div class="art" aria-hidden="true"><img src="skull.gif" alt=""></div>
+      <div class="art" aria-hidden="true"><svg viewBox="0 0 120 120"><g transform="translate(30 30) scale(1.25)"><path fill="currentColor" d="M3 13 10 5 22 1 36 4 44 13 46 25 41 33 35 34 34 43 29 45 29 38 26 39 25 46 21 46 21 39 18 39 18 45 13 42 12 34 5 32 2 24 8 23 2 21Z"/><path fill="#0b0b0e" d="m8 13 6 2 4-5 3 4-4 4 4 5-4 3-4-5-5 4-2-4 5-4zm19-1 5 4 5-5 3 4-5 4 5 4-4 4-4-5-5 4-3-4 5-4zm-4 13 4 8-5-2-4 2zM1 27l13 2-15 1M38 8l-8 1 9 1"/></g></svg></div>
       <div class="mission">
         <h2 class="kicker"><svg class="icon"><use href="#target"/></svg>Meta mensal<span class="period" id="month"></span></h2>
         <div class="between hero-value">
@@ -329,6 +342,12 @@ footer button:hover{color:var(--yellow)}
           <div><span class="label">Projeção do mês</span><strong class="positive" id="projection"></strong></div>
           <div><span class="label">Falta atingir</span><strong id="needed"></strong></div>
           <div><span class="label">Meta por dia</span><strong id="daily"></strong></div>
+        </div>
+        <div class="dream">
+          <div class="between"><h3 class="kicker"><svg class="icon"><use href="#dream"/></svg>Operação Dopamina<span class="period" id="dreamName"></span></h3><button class="icon-btn" aria-label="Editar sonho" title="Editar sonho" id="dreamEdit"><svg class="icon"><use href="#pencil"/></svg></button></div>
+          <div class="between hero-value dream-value"><div class="amount"><strong class="number" id="dreamNet"></strong><span class="target" id="dreamLeft"></span></div></div>
+          <div class="progress"><div class="bar glow"><i id="dreamBar"></i></div><span class="mono" id="dreamPct"></span></div>
+          <div class="level"><svg class="icon"><use href="#xp"/></svg><span id="xpStatus"></span></div>
         </div>
       </div>
     </div>
@@ -456,7 +475,7 @@ footer button:hover{color:var(--yellow)}
   </div>
 </main>
 <footer class="wrap between">
-  <span>DEDSEC // V3.0 &nbsp; · &nbsp; Dados neste navegador</span>
+  <span>DEDSEC // V4.0 &nbsp; · &nbsp; Dados neste navegador</span>
   <div class="ops">
     <button id="btnExport"><svg class="icon"><use href="#download"/></svg>Exportar backup</button>
     <button id="btnImport"><svg class="icon"><use href="#upload"/></svg>Importar backup</button>
@@ -470,6 +489,16 @@ footer button:hover{color:var(--yellow)}
     <p class="help">A meta usa o lucro das vendas mais os lançamentos manuais do mês. A projeção multiplica a média dos dias corridos pelo número de dias do mês. A meta diária inclui hoje.</p>
     <button class="btn">Salvar meta</button>
     <button class="btn ghost" type="button" id="clearTarget">Remover meta</button>
+  </form>
+</dialog>
+<dialog id="dreamDialog" aria-labelledby="dreamTitle">
+  <form id="dreamForm" class="space">
+    <div class="between"><h2 id="dreamTitle">Operação Dopamina</h2><button type="button" class="icon-btn" aria-label="Fechar" id="closeDream"><svg class="icon"><use href="#close"/></svg></button></div>
+    <label>O que você está construindo?<input id="dreamInput" maxlength="60" placeholder="Ex.: Meu Porsche 911"></label>
+    <label>Meta em R$ (quanto precisa juntar)<input id="dreamTarget" inputmode="decimal" placeholder="Ex.: 850.000,00"></label>
+    <p class="help">Defina o sonho e o valor. A barra soma o resultado líquido de todos os dias — cada venda vira dopamine na veia.</p>
+    <button class="btn">Salvar sonho</button>
+    <button class="btn ghost" type="button" id="clearDream">Remover sonho</button>
   </form>
 </dialog>
 <dialog id="editDialog" aria-labelledby="editTitle">
@@ -561,12 +590,17 @@ function normalize(data) {
   s.routine ??= [];
   s.ideas ??= [];
   s.timer ??= freshTimer();
+  s.dream ??= { name:"", target:0 };
+  s.xp ??= 0;
   check(object(s.targets) && Object.entries(s.targets).every(([k,v]) => /^\d{4}-\d{2}$/.test(k) && currency(v) && v > 0));
   check(Array.isArray(s.routine) && s.routine.every(item));
   check(Array.isArray(s.ideas) && s.ideas.every(i => item(i) && string(i.notes)));
   const t = s.timer;
   check(object(t) && ["focus","break"].includes(t.phase) && count(t.end) && count(t.remaining)
     && t.remaining <= duration(t.phase) && t.end <= Date.now() + duration(t.phase) + 60000);
+  const dr = s.dream;
+  check(object(dr) && string(dr.name) && count(dr.target) && dr.target >= 0 && dr.target < 1e12);
+  check(count(s.xp) && Number.isInteger(s.xp) && s.xp >= 0 && s.xp < 1e9);
   for (const [key,d] of Object.entries(data.days)) {
     check(/^\d{4}-\d{2}-\d{2}$/.test(key) && object(d));
     check(Array.isArray(d.goals) && d.goals.every(g => item(g) && typeof g.done === "boolean"));
@@ -680,6 +714,95 @@ $("#clearTarget").onclick = () => {
   update("Meta do mês removida.");
 };
 
+// Operação Dopamina — dream + XP.
+const XP_RANKS = [
+  [0, "Recruta"],
+  [100, "Agente"],
+  [250, "Operador"],
+  [500, "Especialista"],
+  [900, "Veterano"],
+  [1500, "Elite"],
+  [2500, "Lenda"],
+  [4000, "Mito"]
+];
+let confettiTimer;
+function grantXP(n, label) {
+  db.settings.xp += n;
+  const before = XP_RANKS.reduce((p,[t]) => p + (db.settings.xp - n >= t ? 1 : 0), 0);
+  const after = XP_RANKS.reduce((p,[t]) => p + (db.settings.xp >= t ? 1 : 0), 0);
+  update(label);
+  const rank = XP_RANKS.reduce((p,[t,r]) => db.settings.xp >= t ? r : p, XP_RANKS[0][1]);
+  if (after > before) {
+    toast(`${label} · +${n} XP → ${rank}!`);
+    confetti(rank);
+  } else toast(`${label} · +${n} XP`);
+}
+function confetti(rank) {
+  const box = $("#confetti");
+  if (box.hidden) return;
+  box.replaceChildren();
+  const colors = ["#ffd41a","#60e1eb","#ffffff","#ff6f3c"];
+  const n = Math.min(90, 40 + XP_RANKS.filter(([t]) => t <= db.settings.xp).length * 8);
+  for (let i = 0; i < n; i++) {
+    const s = el("i");
+    s.style.left = Math.random() * 100 + "vw";
+    s.style.background = colors[i % colors.length];
+    s.style.animationDelay = Math.random() * 0.6 + "s";
+    s.style.animationDuration = 2 + Math.random() * 1.6 + "s";
+    s.style.setProperty("--dx", (Math.random() * 160 - 80) + "px");
+    box.append(s);
+  }
+  clearTimeout(confettiTimer);
+  confettiTimer = setTimeout(() => box.replaceChildren(), 4200);
+}
+$("#dreamEdit").onclick = () => {
+  const d = db.settings.dream;
+  $("#dreamInput").value = d.name;
+  $("#dreamTarget").value = d.target > 0 ? (d.target / 100).toLocaleString("pt-BR", {minimumFractionDigits:2}) : "";
+  $("#clearDream").hidden = !(d.name || d.target);
+  $("#dreamDialog").showModal();
+  $("#dreamInput").focus();
+};
+$("#closeDream").onclick = () => $("#dreamDialog").close();
+submit("#dreamForm", () => {
+  const name = $("#dreamInput").value.trim();
+  const raw = $("#dreamTarget").value.trim();
+  if (!name) return invalid($("#dreamInput"), "Diga qual é o sonho.");
+  let target = 0;
+  if (raw) {
+    const v = parseValue($("#dreamTarget"));
+    if (v === null || v < 0) return invalid($("#dreamTarget"), "Digite um valor válido, como 850.000,00.");
+    target = v;
+  }
+  db.settings.dream = { name, target };
+  $("#dreamDialog").close();
+  update(target > 0 ? "Sonho salvo. Agora é executar." : "Sonho salvo sem meta. Bora somar.");
+});
+$("#clearDream").onclick = () => {
+  db.settings.dream = { name:"", target:0 };
+  $("#dreamDialog").close();
+  update("Sonho removido.");
+};
+function renderDream() {
+  const d = db.settings.dream, net = { cents:0 };
+  for (const rec of Object.values(db.days)) net.cents += totals(rec).net;
+  $("#dreamName").textContent = d.name ? " · " + d.name : " · Sem sonho definido";
+  $("#dreamNet").textContent = money(Math.max(net.cents, 0));
+  if (d.target > 0) {
+    const pct = Math.min(100, Math.floor(net.cents / d.target * 100));
+    const left = Math.max(0, d.target - net.cents);
+    $("#dreamLeft").textContent = left > 0 ? "faltam " + money(left) : money(left) + " — meta batida 🏁";
+    $("#dreamBar").style.width = pct + "%";
+    $("#dreamPct").textContent = pct + "%";
+  } else {
+    $("#dreamLeft").textContent = "sem meta definida";
+    $("#dreamBar").style.width = "0%";
+    $("#dreamPct").textContent = "—";
+  }
+  const rank = XP_RANKS.reduce((p,[t,r]) => db.settings.xp >= t ? r : p, XP_RANKS[0][1]);
+  $("#xpStatus").textContent = rank + " · " + db.settings.xp.toLocaleString("pt-BR") + " XP";
+}
+
 // Daily goals, recurring habits and ideas.
 let editing = null, picked = null;
 function edit(row, type) {
@@ -727,7 +850,8 @@ function renderTasks(routine) {
         if (done) rec.checks = rec.checks.filter(id => id !== row.id);
         else rec.checks.push(row.id);
       } else row.done = !done;
-      update();
+      if (done) update();
+      else grantXP(5, "Meta concluída");
     },"check");
     toggle.setAttribute("aria-pressed",String(done));
     if (!done) toggle.replaceChildren();
@@ -790,7 +914,7 @@ function renderIdeas() {
     add.disabled = added;
     add.onclick = () => {
       day().goals.push({id:uid(),text:idea.text,ideaID:idea.id,done:false});
-      update("Ideia adicionada às metas de hoje.");
+      grantXP(3, "Ideia adicionada às metas de hoje");
     };
     info.append(add);
     li.append(info,...listButtons(idea,"ideia",() => ideas.splice(ideas.indexOf(idea),1)));
@@ -853,7 +977,7 @@ submit("#saleForm", form => {
   day().entries.push({id:uid(), desc, value:price/100, sale:{cost:cost/100,price:price/100,lucro:profit/100}, ts:Date.now()});
   form.reset();
   $("#salePreview").textContent = "—";
-  update("Venda registrada · " + (profit < 0 ? "prejuízo " : "lucro ") + money(Math.abs(profit)));
+  grantXP(profit > 0 ? 10 : 5, "Venda registrada · " + (profit < 0 ? "prejuízo " : "lucro ") + money(Math.abs(profit)));
   $("#saleDesc").focus();
 });
 submit("#cashForm", form => {
@@ -861,7 +985,7 @@ submit("#cashForm", form => {
   if (value === null || value === 0) return invalid($("#cashValue"), "Digite uma quantia diferente de zero.");
   day().entries.push({id:uid(), desc:$("#cashDesc").value.trim() || "Lançamento manual", value:value/100, ts:Date.now()});
   form.reset();
-  update("Lançamento registrado.");
+  grantXP(5, "Lançamento registrado");
   $("#cashDesc").focus();
 });
 $("#cashWipe").onclick = () => {
@@ -986,7 +1110,7 @@ function finishTimer() {
   const focus = t.phase === "focus";
   if (focus) day(dateKey(new Date(t.end))).sessions++;
   db.settings.timer = freshTimer(focus ? "break" : "focus");
-  update(focus ? "Foco concluído! Hora de uma pausa de 5 minutos." : "Pausa concluída! Pronto para mais um ciclo.");
+  grantXP(focus ? 15 : 5, focus ? "Foco concluído! Hora de uma pausa de 5 minutos." : "Pausa concluída! Pronto para mais um ciclo.");
   beep();
   return true;
 }
@@ -1065,6 +1189,7 @@ function renderAll() {
   renderCash();
   renderIdeas();
   renderFocus();
+  renderDream();
   $("#ovStreak").replaceChildren(String(streak()),el("span","total",streak()===1?" dia":" dias"));
   renderChart();
 }
