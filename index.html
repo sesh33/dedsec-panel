@@ -86,10 +86,10 @@ h3{font-size:20px}
 .hero{isolation:isolate;overflow:hidden;background:#0e1015;padding:27px 32px;min-height:276px;display:flex;align-items:center;border-color:#3e4046}
 .hero:before{border-color:var(--yellow);border-width:3px 0 0 3px;width:15px;height:15px}
 .hero:after{border-color:var(--yellow)}
-.art{position:absolute;right:0;top:50%;transform:translateY(-50%);height:max(100%,276px);aspect-ratio:660/276;z-index:-2;background:url(signal.webp) center/cover;mask-image:linear-gradient(90deg,transparent,#000 28%)}
-.art svg{display:block;position:absolute;right:0;top:50%;transform:translateY(-50%);height:calc(max(100%,276px)*1.55);aspect-ratio:1;color:var(--yellow);mix-blend-mode:screen}
+.art{position:absolute;right:0;top:50%;transform:translateY(-50%);height:max(100%,276px);aspect-ratio:660/276;z-index:-2;background:url(signal.webp) center/cover;mask-image:linear-gradient(90deg,transparent 12%,#000 56%)}
+.art svg{display:block;position:absolute;right:0;top:50%;transform:translateY(-50%);height:88%;aspect-ratio:1;color:var(--yellow);mix-blend-mode:screen;mask-image:linear-gradient(270deg,#000 58%,transparent 94%)}
 .art:after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,#0002 0 1px,transparent 1px 4px)}
-.mission{width:53%;max-width:600px}
+.mission{width:53%;max-width:600px;position:relative;z-index:1;background:linear-gradient(90deg,#0e1015 80%,rgba(14,16,21,0))}
 .kicker{font-size:13px;letter-spacing:.1em;color:var(--yellow);flex-wrap:wrap}
 .kicker .icon{font-size:18px}
 .period{border-left:1px solid #444650;padding-left:13px;margin-left:3px;font-size:11px;color:#c0c3cc}
